@@ -69,7 +69,9 @@ std::string CodeGen::genIdentExpr(ASTNode* node, const std::string& expectedType
     size_t dot = ident->name.find('.');
     if (dot != std::string::npos) {
         std::vector<std::string> parts = splitDots(ident->name);
-
+        if (parts.size() == 2 && symbolTable.exists(parts[0]) && isBuiltinGenericType(symbolTable.get(parts[0]).type)) {
+            return genBuiltinProperty(parts[0], parts[1], expectedType, outputStream);
+        }
         if (parts.back() == "len") {
             std::vector<std::string> headParts(parts.begin(), parts.end() - 1);
             std::string headType;
@@ -882,7 +884,9 @@ std::string CodeGen::genCallExpr(ASTNode* node, std::ostream& outputStream) {
 
         std::string objType;
         std::string objPtr = genFieldChainAddressing(headParts, outputStream, objType);
-
+        if (isBuiltinGenericType(objType)) {
+            return genBuiltinMethodCall(call, method, objType, objPtr, outputStream);
+        }
         if (objType == "string") {
             std::string strReg = llvm.__emitLoad("i8*", objPtr, outputStream);
             if (method == "len") {
@@ -1225,6 +1229,7 @@ std::string CodeGen::genExpression(ASTNode* node, const std::string& expectedTyp
         case NodeType::INDEX_EXPR:      return genIndexExpr(node, outputStream);
         case NodeType::CALL_EXPR:       return genCallExpr(node, outputStream);
         case NodeType::NEW_EXPR:        return genNewExpr(node, outputStream);
+        case NodeType::NEW_BUILTIN_EXPR:return genNewBuiltinExpr(node, outputStream);
         case NodeType::REF_EXPR:        return genRefExpr(node, expectedType, outputStream);
         default:                        return "0";
     }

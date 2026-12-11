@@ -206,7 +206,8 @@ void CodeGen::genVarDecl(ASTNode* node, std::ostream& outputStream) {
     sym.llvmRegister = memoryReg;
     sym.llvmAllocType = lt;
     symbolTable.add(decl->name, sym);
-    if (decl->varType == "string" || classLayouts.count(decl->varType)) {
+    if (decl->varType == "string" || classLayouts.count(decl->varType) || isBuiltinGenericType(decl->varType)) {
+        llvm.__emitStore(lt, "null", memoryReg, outputStream);
         emitGCPush(memoryReg, lt, outputStream);
     }
     if (!decl->value) return;

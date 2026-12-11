@@ -18,7 +18,12 @@ static void markObject(BeryObjectHeader* header, std::vector<BeryObjectHeader*>&
     header->marked = 1;
     list.push_back(header);
 }
+static std::vector<BeryObjectHeader*>* g_markList = nullptr;
 
+static void markPayload(void* payload) {
+    if (!payload) return;
+    markObject(bery_header_from_payload(payload), *g_markList);
+}
 static void markPhase() {
     std::vector<BeryObjectHeader*> list;
     Root* root = bery_gc_roots_head();
@@ -48,6 +53,10 @@ static void markPhase() {
                 BeryObjectHeader* fieldHeader = bery_header_from_payload(fieldValue);
                 markObject(fieldHeader, list);
             }
+        }
+        if (type->trace) {
+            g_markList = &list;
+            type->trace(payload, markPayload);
         }
     }
 }

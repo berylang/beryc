@@ -3,17 +3,19 @@
 #include "../include/bery_array.h"
 #include "../include/bery_type_registry.h"
 #include "../include/bery_native.h"
+#include "../include/bery_stack.h"
 #include <cstdlib>
 
 #ifdef _WIN32
 #include <windows.h>
 #endif
 BeryRuntimeState g_beryRuntime;
+
+void bery_runtime_startup() {
 #ifdef _WIN32
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
 #endif
-void bery_runtime_startup() {
     g_beryRuntime.heapHead = nullptr;
     g_beryRuntime.rootStackHead = nullptr;
 
@@ -25,6 +27,7 @@ void bery_runtime_startup() {
 
     bery_string_init_type();
     bery_array_init_type();
+    bery_stack_init_type();
 }
 
 void bery_runtime_set_gc(bool enabled) {

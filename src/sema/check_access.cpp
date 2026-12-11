@@ -118,6 +118,13 @@ std::string TypeChecker::checkAssignmentExpr(ASTNode* node) {
             std::string fieldName = parts.back();
             std::string containerType = resolveChainType(headParts, assign->loc());
             if (containerType == "unknown") { assign->resolvedType = "unknown"; return assign->resolvedType; }
+            std::string builtinName;
+            std::vector<std::string> builtinArgs;
+            if (parseBuiltinType(containerType, builtinName, builtinArgs)) {
+                diag.report("ERROR410", assign->line, assign->column, assign->length, ident->name);
+                assign->resolvedType = "unknown";
+                return assign->resolvedType;
+            }
             auto classIt = classes.find(containerType);
             if (classIt == classes.end()) {
                 diag.report("ERROR377", assign->line, assign->column, assign->length, headParts.back());
@@ -281,6 +288,13 @@ std::string TypeChecker::resolveChainType(const std::vector<std::string>& parts,
 
 std::string TypeChecker::resolveFieldChainFrom(std::string currentType, const std::vector<std::string>& parts, SourceLoc loc) {
     for (size_t i = 0; i < parts.size(); ++i) {
+        std::string builtinName;
+        std::vector<std::string> builtinArgs;
+        if (parseBuiltinType(currentType, builtinName, builtinArgs)) {
+            currentType = resolveBuiltinProperty(currentType, parts[i], loc);
+            if (currentType == "unknown") return "unknown";
+            continue;
+        }
         auto classIt = classes.find(currentType);
         if (classIt == classes.end()) {
             diag.report("ERROR400", loc.line, loc.column, loc.length, std::vector<std::string>{currentType, parts[i]});
@@ -301,4 +315,18 @@ std::string TypeChecker::resolveFieldChainFrom(std::string currentType, const st
         else currentType = "array<" + static_cast<ArrayDeclNode*>(field)->elementType + ">";
     }
     return currentType;
+}
+
+std::string TypeChecker::resolveBuiltinProperty(const std::string& objType, const std::string& property, SourceLoc loc) {
+    std::string typeName;
+    std::vector<std::string> typeArgs;
+    parseBuiltinType(objType, typeName, typeArgs);
+    const BuiltinTypeInfo& info = BUILTIN_TYPES.at(typeName);
+
+    auto propertyIt = info.properties.find(property);
+    if (propertyIt == info.properties.end()) {
+        diag.report("ERROR407", loc.line, loc.column, loc.length, std::vector<std::string>{objType, property});
+        return "unknown";
+    }
+    return substitueTypeArg(propertyIt->second, typeArgs);
 }

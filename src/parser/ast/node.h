@@ -27,6 +27,7 @@ enum class NodeType {
     
     // @literals
     INT_LIT,  BOOL_LIT, DECIMAL_LIT, CHAR_LIT, STRING_LIT, NULL_LIT, 
+    NEW_BUILTIN_EXPR,
 
     // @expressions
     TERNARY_EXPR, BINARY_EXPR, BETWEEN_EXPR, UNARY_EXPR, GROUPED_EXPR, 

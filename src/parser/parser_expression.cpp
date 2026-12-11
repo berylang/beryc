@@ -26,7 +26,9 @@
 #include <iostream>
 #include "ast/expressions.h"
 
-
+static const std::unordered_map<std::string, size_t> BUILTIN_TYPE_ARITY = {
+    {"stack", 1},
+};
 std::unique_ptr<ASTNode> Parser::parseExpression(){
     auto expr = parseTernary();
     auto isassignmentOperator = [](TokenType t){
@@ -259,6 +261,7 @@ std::unique_ptr<ASTNode> Parser::parsePrimary(){
     }
     if (t.type == TokenType::TOKEN_NEW) {
         advance();
+        if (check(TokenType::TOKEN_BUILTIN_TYPE)) return  parseNewBuiltin(t);
         Token className = consume(TokenType::TOKEN_IDENT, "ERROR214");
         consume(TokenType::TOKEN_LPARAN, "ERROR215");
         std::vector<std::unique_ptr<ASTNode>> arguments;
@@ -311,4 +314,46 @@ std::unique_ptr<ASTNode> Parser::parsePrimary(){
         return node;
     }
     return parseLiteral();
+}
+
+std::unique_ptr<ASTNode> Parser::parseNewBuiltin(const Token& newToken) {
+    Token typeToken = advance();
+
+    auto arityIt = BUILTIN_TYPE_ARITY.find(typeToken.lexeme);
+    size_t  arity = (arityIt != BUILTIN_TYPE_ARITY.end()) ? arityIt->second : 1;
+    consume(TokenType::TOKEN_LTHAN, "ERROR283", typeToken.lexeme);
+
+    std::vector<std::string> typeArgs;
+    do {
+        Token argToken = peek();
+        if (!isTypeArgToken(argToken.type)) {
+            diag.report("ERROR284", argToken.line, argToken.column, argToken.length, typeToken.lexeme);
+            errors = true;
+            throw ParseError();
+        }
+        advance();
+        typeArgs.push_back(argToken.lexeme);
+    } while(check(TokenType::TOKEN_COMMA) && (advance(), true));
+
+    consume(TokenType::TOKEN_GTHAN, "ERROR285", typeToken.lexeme);
+
+    if(typeArgs.size() != arity) {
+        diag.report("ERROR286", typeToken.line, typeToken.column, typeToken.length, 
+            std::vector<std::string>{typeToken.lexeme, std::to_string(arity), std::to_string(typeArgs.size())});
+        errors = true;
+        throw ParseError();
+    }
+
+    std::vector<std::unique_ptr<ASTNode>> arguments;
+    if (check(TokenType::TOKEN_LPARAN)) {
+        advance();
+        if(!check(TokenType::TOKEN_RPARAN)) {
+            do {arguments.push_back(parseExpression());} while (check(TokenType::TOKEN_COMMA) && (advance(), true));
+        }
+        consume(TokenType::TOKEN_RPARAN, "ERROR216");
+    }
+
+    auto node = withLoc(std::make_unique<NewBuiltinExprNode>(typeToken.lexeme, std::move(typeArgs), std::move(arguments), typeToken.line), typeToken);
+    spanFrom(node.get(), SourceLoc{newToken.line, newToken.column, 1}, previous());
+    return node;
 }

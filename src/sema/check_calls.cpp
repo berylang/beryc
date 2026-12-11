@@ -22,7 +22,11 @@ std::string TypeChecker::checkCallExpr(ASTNode* node) {
         std::vector<std::string> headParts(parts.begin(), parts.end() - 1);
         std::string objType = resolveChainType(headParts, call->loc());
         if (objType == "unknown") { call->resolvedType = "unknown"; return call->resolvedType; }
-
+        std::string builtinName;
+        std::vector<std::string> builtinArgs;
+        if (parseBuiltinType(objType, builtinName, builtinArgs)) {
+            return checkBuiltinMethodCall(call, objType, method);
+        }
         if (objType == "string") {
             if (method == "substr" || method == "copy") { 
                 call->resolvedType = "string"; 
@@ -238,4 +242,80 @@ bool TypeChecker::isParameterTypeExactlyMatching(const std::vector<std::string>&
         }
     }
     return true;
+}
+
+bool TypeChecker::isKnownElementType(const std::string& type) {
+    return PRIMITIVE_TYPE_NAMES.count(type) > 0 || classes.count(type) > 0;
+}
+
+bool TypeChecker::acceptsNull(const std::string& type) {
+    return type == "string" || classes.count(type) > 0;
+}
+
+std::string TypeChecker::checkNewBuiltinExpr(ASTNode* node) {
+    auto* expr = static_cast<NewBuiltinExprNode*>(node);
+
+    for (auto& arg: expr->arguments) analyzeExpression(arg.get());
+    if (!expr->arguments.empty()) {
+        // report 404
+        diag.report("ERROR404", expr->line, expr->column, expr->length, expr->typeName);
+        expr->resolvedType = "unknown";
+        return expr->resolvedType;
+    }
+
+    for (auto& typeArg: expr->typeArgs) {
+        if (!isKnownElementType(typeArg)) {
+            // report 315
+            diag.report("ERROR315", expr->line, expr->column, expr->length, typeArg);
+            expr->resolvedType = "unknown";
+            return expr->resolvedType;
+        }
+    }
+
+    expr->resolvedType = makeBuiltinTypeName(expr->typeName, expr->typeArgs);
+    return expr->resolvedType;
+}
+
+std::string TypeChecker::checkBuiltinMethodCall(CallExprNode* call, const std::string& objType, const std::string& method) {
+    std::string typeName;
+    std::vector<std::string> typeArgs;
+    
+    parseBuiltinType(objType, typeName, typeArgs);
+    const BuiltinTypeInfo& info = BUILTIN_TYPES.at(typeName);
+
+    auto methodIt = info.methods.find(method);
+    if (methodIt == info.methods.end()) {
+        // report 370
+        diag.report("ERROR370", call->line, call->column, call->length, method + "' on type '"+ objType);
+        call->resolvedType = "unknown";
+        return call->resolvedType;
+    }
+    const BuiltinMember& member = methodIt->second;
+    std::vector<std::string> argTypes;
+
+    for (auto& arg : call->arguments) argTypes.push_back(analyzeExpression(arg.get()));
+    if (argTypes.size() != member.paramTypes.size()) {
+        // report 405
+        diag.report("ERROR405", call->line, call->column, call->length,
+            std::vector<std::string>{objType+"."+method, std::to_string(member.paramTypes.size()), std::to_string(argTypes.size())});
+        call->resolvedType = "unknown";
+        return call->resolvedType;
+    }
+
+    call->resolvedParamTypes.clear();
+    for (size_t i = 0; i < argTypes.size(); ++i) {
+        std::string expected = substitueTypeArg(member.paramTypes[i], typeArgs);
+        bool matches = argTypes[i] == "unknown" || isParameterTypePromotable(argTypes[i], expected) ||
+            (argTypes[i] == "null" && acceptsNull(expected));
+        if (!matches) {
+            // report 406
+            diag.report("ERROR406", call->line, call->column, call->length, std::vector<std::string>{objType+"."+method, expected, argTypes[i]});
+            call->resolvedType = "unknown";
+            return call->resolvedType;
+        }
+    }
+
+    call->resolvedType= substitueTypeArg(member.returnType, typeArgs);
+    return call->resolvedType;
+
 }

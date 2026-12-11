@@ -35,7 +35,7 @@ std::unique_ptr<AttributeSectionNode> Parser::parseAttributeSection() {
     consume(TokenType::TOKEN_DCOLON, "ERROR248");
 
     std::vector<std::unique_ptr<ASTNode>> attributes;
-    while(!isAtEnd()&& (isTypeToken(peek().type) || isClassVarDecl() || check(TokenType::TOKEN_PUBLIC) || check(TokenType::TOKEN_PRIVATE) || check(TokenType::TOKEN_PROTECTED))) {
+    while(!isAtEnd()&& (startVarDecl() || check(TokenType::TOKEN_PUBLIC) || check(TokenType::TOKEN_PRIVATE) || check(TokenType::TOKEN_PROTECTED))) {
 
         AccessSpecifier access = AccessSpecifier::PUBLIC;
         if(check(TokenType::TOKEN_PUBLIC)){
@@ -50,7 +50,7 @@ std::unique_ptr<AttributeSectionNode> Parser::parseAttributeSection() {
             advance();
             access=AccessSpecifier::PROTECTED;
         }
-        if(!isTypeToken(peek().type) && !isClassVarDecl()) break;
+        if(startVarDecl()) break;
         
         auto vars= parseVarDecl(access, false);
         for (auto& v : vars) {

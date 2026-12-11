@@ -26,6 +26,7 @@ bool SemanticAnalyzer::isImplicityConversionCheck(const std::string& fromType, c
 
 void SemanticAnalyzer::analyzeVarDecl(ASTNode* node) {
     auto* decl = static_cast<VarDeclNode*>(node);
+    if (BUILTIN_TYPES.count(decl->varType) && !inferBuiltinVarType(decl)) return;
     if (!isKnownType(decl->varType)) {
         diag.report("ERROR315", decl->line, decl->column, decl->length, decl->varType);
         return;
@@ -57,7 +58,26 @@ void SemanticAnalyzer::analyzeVarDecl(ASTNode* node) {
     }
     symbolTable.addVariable(decl->name, decl->varType, decl->isConst, decl->value != nullptr, decl->line);
 }
+bool SemanticAnalyzer::inferBuiltinVarType(VarDeclNode* decl) {
+    if (!decl->value) {
+        diag.report("ERROR408", decl->line, decl->column, decl->length, decl->name);
+        return false;
+    }
 
+    std::string initType = typeChecker.analyzeExpression(decl->value.get());
+    if (initType == "unknown") return false;
+
+    std::string typeName;
+    std::vector<std::string> typeArgs;
+    if (!parseBuiltinType(initType, typeName, typeArgs) || typeName != decl->varType) {
+        auto vw = decl->value->whole();
+        diag.report("ERROR409", vw.line, vw.column, vw.length, std::vector<std::string>{decl->name, decl->varType, initType});
+        return false;
+    }
+
+    decl->varType = initType;
+    return true;
+}
 
 bool SemanticAnalyzer::isKnownType(const std::string& t) {
     if (PRIMITIVE_TYPES.count(t)) 
@@ -67,6 +87,14 @@ bool SemanticAnalyzer::isKnownType(const std::string& t) {
     if (t.size() > 6 && t.substr(0, 6) == "array<" && t.back() == '>') {
         std::string inner = t.substr(6, t.size() - 7);
         return PRIMITIVE_TYPES.count(inner) > 0 || classes.count(inner) > 0;
+    }
+    std::string builtinName;
+    std::vector<std::string> builtinArgs;
+    if (parseBuiltinType(t, builtinName, builtinArgs)) {
+        for (auto& arg : builtinArgs) {
+            if (!isKnownType(arg)) return false;
+        }
+        return true;
     }
     return false;
 }

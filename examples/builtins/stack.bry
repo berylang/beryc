@@ -1,0 +1,29 @@
+run {
+    stack a = new stack<int>;
+    a.push(10);
+    a.push(20);
+    println(a.top);
+    int returned = a.pop();
+    println(returned);
+    println(a.len());
+    println(a.isEmpty);
+    a.pop();
+    println(a.isEmpty);
+
+    stack f = new stack<float>;
+    f.push(1.5);
+    println(f.top);
+
+    stack names = new stack<string>;
+    names.push("bery");
+    names.push("नमस्कार");
+    println(names.pop());
+    println(names.pop());
+
+    stack many = new stack<string>;
+    for (int i = 0; i < 3000; i++) {
+        many.push("item");
+    }
+    println(many.len());
+    println(many.pop());
+}
