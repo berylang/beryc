@@ -129,5 +129,11 @@ private:
     std::unique_ptr<AttributeSectionNode> parseAttributeSection();
     std::unique_ptr<MethodSectionNode> parseMethodSection(const std::string& className);
     bool isClassVarDecl();
+
+    // @builtins
+    bool startVarDecl();
+    bool isTypeArgToken(TokenType t);
+
+    std::unique_ptr<ASTNode> parseNewBuiltin(const Token& newToken);
 };
 

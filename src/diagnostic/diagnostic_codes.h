@@ -144,6 +144,10 @@ static const std::unordered_map<std::string, DiagnosticInfo> DiagnosticRegistry 
     { "ERROR281", { Severity::ERROR, "Prologue '{}' is already declared", "remove the duplicate '#{}' line" } },
     { "ERROR282", { Severity::ERROR, "Expected prologue name after '#'", "write a prologue name like 'memory' or 'module' after '#'" } },
 
+    { "ERROR283", { Severity::ERROR, "Expected '<' after '{}'", "write the type argument, such as '{}<int>'"}},
+    { "ERROR284", { Severity::ERROR, "Expected a type argument in '{}<...>'", "use a type such as int, string or a class name"}},
+    { "ERROR285", { Severity::ERROR, "Expected '>' to close '{}<...>'", "add '>' after the type argument"}},
+    { "ERROR286", { Severity::ERROR, "'{}' takes {} type argument(s), but {} was given", "match the number of type arguments to the type"}},
 
     // @SEMA ERRORS and WARNINGS
     { "ERROR003", { Severity::ERROR, "Undefined variable '{}'", "declare '{}' before using it" } },
@@ -245,7 +249,13 @@ static const std::unordered_map<std::string, DiagnosticInfo> DiagnosticRegistry 
     { "ERROR401", { Severity::ERROR, "class '{}' is already defined.", "use a different class name, or remove the duplicate definition" } },
     { "ERROR402", { Severity::ERROR, "Range bound type '{}' is not valid in a for-in range (expected int, bigint, float, double, or char).", "use a numeric or char expression as the range bound" } },
     { "ERROR403", { Severity::ERROR, "Function has no return type declared.", "remove the value, or give the function an explicit return type using '->'" } },
-
+    { "ERROR404", { Severity::ERROR, "{} does not take constructor arguments", "remove the arguments after the type"}},
+    { "ERROR405", { Severity::ERROR, "{} expects {} argument(s), got {}", "match the number of arguments to the method"}},
+    { "ERROR406", { Severity::ERROR, "Argument type mismatch in {}. Expected {}, got {}", "pass a value of the element type"}},
+    { "ERROR407", { Severity::ERROR, "type '{}' has no member '{}'", "check the member name for typos"}},
+    { "ERROR408", { Severity::ERROR, "'{}' needs an initalizer so its element type can be inferred", "initalize it with a 'new' expression, like 'new stack<int>'"}},
+    { "ERROR409", { Severity::ERROR, "'{}' is declared as '{}' but the inializer has type '{}'", "initializeit with a matching 'new' expression"}},
+    { "ERROR410", { Severity::ERROR, "Cannot assign to '{}'", "built-in properties are read-only."}},
     // WARNINGS of Semantic Analyzer
     { "WARNING301", { Severity::WARNING, "Unreachable code: this statement never executes after '{}'.", "remove the dead code, or move it before the loop/function exits" } },
     { "WARNING302", { Severity::WARNING, "condition is always '{}', therefore the other branch is unreachable.", "remove the constant condition, or delete the dead branch" } },

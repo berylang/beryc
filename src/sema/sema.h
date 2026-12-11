@@ -61,6 +61,7 @@ private:
    // @declarations
    bool isKnownType(const std::string& t);
    void analyzeVarDecl(ASTNode* node);
+   bool inferBuiltinVarType(VarDeclNode* decl);
    void analyzeArrayDecl(ASTNode* node);
    void analyzeEnumDecl(ASTNode* node);
 

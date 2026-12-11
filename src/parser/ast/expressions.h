@@ -136,3 +136,22 @@ struct RefExprNode : public ASTNode{
         line = ln;
     }
 };
+
+struct NewBuiltinExprNode : public ASTNode {
+    std::string typeName;
+    std::vector<std::string> typeArgs;
+    std::vector<std::unique_ptr<ASTNode>> arguments;
+
+    NewBuiltinExprNode(std::string name, std::vector<std::string> args, 
+    std::vector<std::unique_ptr<ASTNode>> ctorArgs, int ln) :
+    typeName(std::move(name)), typeArgs(std::move(args)), arguments(std::move(ctorArgs)){   
+        type = NodeType::NEW_BUILTIN_EXPR;
+        line = ln;
+        resolvedType = typeName + "<";
+        for (size_t i = 0; i < typeArgs.size(); i++) {
+            if (i > 0) resolvedType += ",";
+            resolvedType+= typeArgs[i];
+        }
+        resolvedType+=">";
+    }
+};

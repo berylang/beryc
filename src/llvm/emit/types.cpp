@@ -1,4 +1,5 @@
 #include "../LLVMHelper.h"
+#include "../../sema/builtin_types.h"
 
 std::string LLVMHelper::__llvmType(const std::string& beryType) {
     if (beryType == "int") return "i32";
@@ -16,7 +17,10 @@ std::string LLVMHelper::__llvmType(const std::string& beryType) {
 
     if(beryType.size() > 6  && beryType.substr(0, 6) == "array<")
         return "i8*";
-        
+    std::string builtinName;
+    std::vector<std::string> builtinArgs;
+    if (parseBuiltinType(beryType, builtinName, builtinArgs))
+        return "i8*";
     // for classes it needs to be classname
     // or pointer, so it's blank for now.
     return "";

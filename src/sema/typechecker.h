@@ -26,6 +26,7 @@
 #include "../parser/ast/vardecl.h"
 #include "../parser/ast/functions.h"
 #include "../diagnostic/diagnostic_engine.h"
+#include "builtin_types.h"
 
 
 struct FunctionSignature {
@@ -59,6 +60,12 @@ private:
     std::string checkIdentifier(ASTNode* node);
     std::string checkLiteral(ASTNode* node);
     std::string checkNewExpr(ASTNode* node);
+    std::string checkNewBuiltinExpr(ASTNode* node);
+    std::string checkBuiltinMethodCall(CallExprNode* call, const std::string& objType, const std::string& method);
+    std::string resolveBuiltinProperty(const std::string& objType, const std::string& property, SourceLoc loc);
+    bool isKnownElementType(const std::string& type);
+    bool acceptsNull(const std::string& type);
+
     std::string checkRefExpr(ASTNode* node);
     std::string resolveFieldType(ClassDefNode* cls, const std::string& fieldName);
     std::string resolveChainType(const std::vector<std::string>& parts, SourceLoc loc);

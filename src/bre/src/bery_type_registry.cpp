@@ -36,6 +36,7 @@ uint32_t bery_type_register(const char* typeName, size_t instanceSize, BeryField
     info->pointerFields = pFields;
     info->pointerFieldCount = pfCount;
     info->destructor = destructor;
+    info->trace = nullptr;
 
     reg->count += 1;
     return newId;
@@ -48,6 +49,11 @@ BeryTypeInfo* bery_type_lookup(uint32_t typeId) {
     if (idx >= reg->count) return nullptr;
     return &reg->types[idx];
 }
+void bery_type_set_trace(uint32_t typeId, BeryTraceFn trace) {
+    BeryTypeInfo* info = bery_type_lookup(typeId);
+    if (info) info->trace = trace;
+}
+
 void bery_type_registry_shutdown() {
     if (!g_beryRuntime.typeRegistry) return;
     BeryTypeRegistry* reg = static_cast<BeryTypeRegistry*>(g_beryRuntime.typeRegistry);

@@ -21,7 +21,7 @@
 #include "../sema/symboltable.h"
 #include "../parser/ast/classes.h"
 #include "../llvm/LLVMHelper.h"
-
+#include "../sema/builtin_types.h"
 
 // @function signature data
 struct CodeGenFunctionSignature {
@@ -125,4 +125,15 @@ private:
    std::string currentSelfRef = "";
    std::string genFieldChainAddressing(const std::vector<std::string>& parts, std::ostream& outputStream, std::string& outputType);
    std::string genFieldChainFromAddress(std::string currentPointer, std::string currentType, const std::vector<std::string>& parts, std::ostream& outputStream, std::string& outputType);
+
+   // @built-in generic types
+   bool isBuiltinGenericType(const std::string& type);
+   std::string genNewBuiltinExpr(ASTNode* node, std::ostream& outputStream);
+   std::string genBuiltinMethodCall(ASTNode* node, const std::string& method, const std::string& objType, const std::string& objPtr, std::ostream& outputStream);
+   std::string genBuiltinProperty(const std::string& varName, const std::string& property, const std::string& expectedType, std::ostream& outputStream);
+   std::string genStackMethodCall(ASTNode* node, const std::string& method, const std::string& elemType, const std::string& objPtr, std::ostream& outputStream);
+   std::string stackSlotKind(const std::string& elemType);
+   std::string stackSlotLLVMType(const std::string& kind);
+   std::string toStackSlot(const std::string& elemType, const std::string& valueReg, std::ostream& outputStream);
+   std::string fromStackSlot(const std::string& elemType, const std::string& slotReg, std::ostream& outputStream);
 };

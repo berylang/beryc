@@ -65,7 +65,7 @@ std::unique_ptr<ASTNode> Parser::parse() {
             else {
                 bool isConst = false;
                 if (check(TokenType::TOKEN_CONST)) { advance(); isConst = true; }
-                if (isTypeToken(peek().type) || isClassVarDecl()) {
+                if (startVarDecl()) {
                     auto decls = parseVarDecl(AccessSpecifier::PUBLIC, isConst);
                     for (auto& d : decls) program->globals.push_back(std::move(d));
                 } else {
@@ -192,7 +192,7 @@ std::vector<std::unique_ptr<ASTNode>> Parser::parseStatement() {
         return single(parseEnumDecl());
     }
 
-    if(isTypeToken(peek().type) || isClassVarDecl()){
+    if(startVarDecl()){
         return parseVarDecl(AccessSpecifier::PUBLIC, isConst);
     }
     auto expr = parseExpression();
@@ -235,3 +235,14 @@ void Parser::parsePrologues(ProgramNode* program) {
         consume(TokenType::TOKEN_SEMICOLON, "ERROR201", "prologue directive");
     }
 }
+
+bool Parser::startVarDecl() {
+    return isTypeToken(peek().type) || check(TokenType::TOKEN_BUILTIN_TYPE) 
+    || isClassVarDecl();
+
+}
+
+bool Parser::isTypeArgToken(TokenType t) {
+    return isTypeToken(t) ||
+        t == TokenType::TOKEN_IDENT;
+} 
