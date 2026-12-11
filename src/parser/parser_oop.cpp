@@ -50,7 +50,7 @@ std::unique_ptr<AttributeSectionNode> Parser::parseAttributeSection() {
             advance();
             access=AccessSpecifier::PROTECTED;
         }
-        if(startVarDecl()) break;
+        if(!startVarDecl()) break;
         
         auto vars= parseVarDecl(access, false);
         for (auto& v : vars) {
