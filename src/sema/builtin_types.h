@@ -8,6 +8,7 @@
 struct BuiltinMember {
     std::string returnType;
     std::vector<std::string> paramTypes;
+    bool storesElement = false;
 };
 
 struct BuiltinTypeInfo {
@@ -23,7 +24,7 @@ inline const std::unordered_map<std::string, BuiltinTypeInfo> BUILTIN_TYPES = {
         "stack", {
             1, 
             {
-                {"push", {"", {"{T}"}}}, 
+                {"push", {"", {"{T}"}, true}},
                 {"clear", {"", {}}},
                 {"len", {"int", {}}},
                 {"pop", {"{T}", {}}}

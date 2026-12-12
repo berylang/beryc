@@ -131,9 +131,13 @@ private:
    std::string genNewBuiltinExpr(ASTNode* node, std::ostream& outputStream);
    std::string genBuiltinMethodCall(ASTNode* node, const std::string& method, const std::string& objType, const std::string& objPtr, std::ostream& outputStream);
    std::string genBuiltinProperty(const std::string& varName, const std::string& property, const std::string& expectedType, std::ostream& outputStream);
-   std::string genStackMethodCall(ASTNode* node, const std::string& method, const std::string& elemType, const std::string& objPtr, std::ostream& outputStream);
-   std::string stackSlotKind(const std::string& elemType);
-   std::string stackSlotLLVMType(const std::string& kind);
-   std::string toStackSlot(const std::string& elemType, const std::string& valueReg, std::ostream& outputStream);
-   std::string fromStackSlot(const std::string& elemType, const std::string& slotReg, std::ostream& outputStream);
+   std::string genBuiltinMember(ASTNode* callNode, const std::string& typeName, const std::vector<std::string>& typeArgs, const std::string& memberName, const BuiltinMember& member, const std::string& objectReg, std::ostream& outputStream);
+   std::string slotKind(const std::string& elemType);
+   std::string slotLLVMType(const std::string& kind);
+   std::string toSlot(const std::string& elemType, const std::string& valueReg, std::ostream& outputStream);
+   std::string fromSlot(const std::string& elemType, const std::string& slotReg, std::ostream& outputStream);
+   std::string runtimeValueType(const std::string& beryType);
+   std::string toRuntimeValue(const std::string& beryType, const std::string& valueReg, std::ostream& outputStream);
+   std::string fromRuntimeValue(const std::string& beryType, const std::string& valueReg, std::ostream& outputStream);
+   std::string elementKindCode(const std::string& elemType);
 };
