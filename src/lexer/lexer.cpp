@@ -28,6 +28,8 @@ static std::unordered_map<std::string, TokenType> keywords = {
     {"string", TokenType::TOKEN_STRING},
 
     {"stack", TokenType::TOKEN_BUILTIN_TYPE},
+
+    {"linkedlist", TokenType::TOKEN_BUILTIN_TYPE},
     // @blocks
     {"run", TokenType::TOKEN_RUN},
 

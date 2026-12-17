@@ -35,6 +35,30 @@ inline const std::unordered_map<std::string, BuiltinTypeInfo> BUILTIN_TYPES = {
             }
         }
     },
+    {
+        "linkedlist", {
+            1,
+            {
+                {"addFirst", {"", {"{T}"}, true}},
+                {"addLast", {"", {"{T}"}, true}},
+                {"insert", {"", {"int", "{T}"}, true}},
+                {"setAt", {"", {"int", "{T}"}, true}},
+                {"get", {"{T}", {"int"}}},
+                {"removeAt", {"{T}", {"int"}}},
+                {"removeValue", {"bool", {"{T}"}}},
+                {"contains", {"bool", {"{T}"}}},
+                {"indexOf", {"int", {"{T}"}}},
+                {"reverse", {"", {}}},
+                {"clear", {"", {}}},
+                {"len", {"int", {}}}
+            },
+            {
+                {"first", "{T}"},
+                {"last", "{T}"},
+                {"isEmpty", "bool"}
+            }
+        }
+    },
 };
 
 inline std::string makeBuiltinTypeName(std::string& name, const std::vector<std::string>& args) {

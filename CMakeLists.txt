@@ -11,6 +11,7 @@ set(BRE_SOURCES
     src/bre/src/bery_gc.cpp
     src/bre/src/bery_string.cpp
     src/bre/src/bery_stack.cpp
+    src/bre/src/bery_linkedlist.cpp
     src/bre/src/bery_array.cpp
     src/bre/src/bery_native.cpp
     src/bre/src/bery_stdlib_core.cpp

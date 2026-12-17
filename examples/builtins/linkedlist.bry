@@ -1,0 +1,41 @@
+run {
+    linkedlist l = new linkedlist<int>;
+    l.addLast(20);
+    l.addLast(30);
+    l.addFirst(10);
+    l.insert(1, 15);
+    println(l.len());
+    println(l.first);
+    println(l.last);
+    println(l.get(1));
+    println(l.indexOf(30));
+    println(l.contains(20));
+    println(l.contains(99));
+    l.setAt(0, 5);
+    println(l.removeAt(0));
+    println(l.removeValue(20));
+    println(l.len());
+    l.reverse();
+    println(l.first);
+    println(l.last);
+    l.clear();
+    println(l.isEmpty);
+
+    linkedlist names = new linkedlist<string>;
+    names.addLast("bery");
+    names.addLast("नमस्कार");
+    println(names.contains("bery"));
+    println(names.indexOf("नमस्कार"));
+    println(names.removeAt(0));
+
+    linkedlist many = new linkedlist<string>;
+    for (int i = 0; i < 3000; i++) {
+        many.addLast("item");
+    }
+    println(many.len());
+    println(many.first);
+
+    stack fs = new stack<float>;
+    fs.push(1.5);
+    println(fs.top);
+}
