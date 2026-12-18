@@ -5,6 +5,7 @@
 #include "../include/bery_native.h"
 #include "../include/bery_stack.h"
 #include "../include/bery_linkedlist.h"
+#include "../include/bery_gc.h"
 #include <cstdlib>
 
 #ifdef _WIN32
@@ -25,6 +26,8 @@ void bery_runtime_startup() {
     g_beryRuntime.allocationCount = 0;
     g_beryRuntime.totalObjectsLive = 0;
     g_beryRuntime.gcEnabled = true;
+    g_beryRuntime.nextHeapThreshold = BERY_GC_HEAP_SIZE_THRESHHOLD;
+    g_beryRuntime.nextAllocationThreshold = BERY_GC_ALLOC_THRESHHOLD;
 
     bery_string_init_type();
     bery_array_init_type();

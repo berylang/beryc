@@ -1,0 +1,14 @@
+import fs;
+
+run {
+    string path = "notes.txt";
+
+    int file[] = fs.readBytes(path);
+    for (int i = 0; i < file.len; i++) {
+        print(file[i] + " ");
+    }
+
+    int text[] = {77, 121, 32, 66, 101, 114, 121, 10};
+
+    fs.appendBytes(path, text);
+}

@@ -21,6 +21,10 @@ extern "C" {
     bool __bery_fs_write(BeryString* path, BeryString* content);
     bool __bery_fs_append(BeryString* path, BeryString* content);
 
+    BeryArray* __bery_fs_readBytes(BeryString* path);
+    bool __bery_fs_writeBytes(BeryString* path, BeryArray* data);
+    bool __bery_fs_appendBytes(BeryString* path, BeryArray* data);
+
     int64_t     __bery_fs_size(BeryString* path);
     BeryArray*  __bery_fs_list(BeryString* path);
 }

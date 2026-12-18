@@ -1,9 +1,12 @@
 #include "../include/bery_stdlib_fs.h"
 #include "../include/bery_alloc.h"
+#include "../include/bery_array.h"
+#include "../include/bery_gc_roots.h"
 #include <filesystem>
 #include <fstream>
 #include <cstring>
 #include <cstdlib>
+#include <vector>
 #include <string>
 
 namespace fs = std::filesystem;
@@ -18,6 +21,33 @@ namespace {
         }
         s->data[length] = '\0';
         return s;
+    }
+    BeryArray* makeBeryArray(const char* data, size_t length) {
+        BeryArray* arr = bery_array_new(length);
+        // s->length = length;
+        // s->data = static_cast<char*>(malloc(length + 1));
+        // if (length > 0) {
+        //     memcpy(s->data, data, length);
+        // }
+        // s->data[length] = '\0';
+        // return s;
+
+        // struct BeryArray {
+        //     size_t length;
+        //     size_t capacity;
+        //     void** data;
+        // };
+
+        void* root = arr;
+        bery_gc_push_root(&root);
+
+        for (size_t i = 0; i < length; i++) {
+            int32_t* element = static_cast<int32_t*>(bery_alloc(8, 0));
+            *element = static_cast<unsigned char>(data[i]);
+            bery_array_push(arr, element);
+        }
+        bery_gc_pop_root();
+        return arr;
     }
     void* boxPointer(void* ptr) {
         void* box = bery_alloc(sizeof(void*), 0);
@@ -98,7 +128,43 @@ bool __bery_fs_write(BeryString* path, BeryString* content) {
     }
     return out.good();
 }
+BeryArray* __bery_fs_readBytes(BeryString* path) {
+    std::ifstream in(path->data, std::ios::binary | std::ios::ate);
+    if (!in) return makeBeryArray("", 0);
 
+    std::streamsize size = in.tellg();
+    if (size < 0) return makeBeryArray("", 0);
+    in.seekg(0, std::ios::beg);
+    std::vector<char> buffer(static_cast<size_t>(size));
+    in.read(buffer.data(), size);
+    return makeBeryArray(buffer.data(), buffer.size());
+}
+
+bool __bery_fs_writeBytes(BeryString* path, BeryArray* data) {
+    std::ofstream out(path->data, std::ios::binary | std::ios::trunc);
+    if (!out) return false;
+    
+    std::vector<char> buffer(data->length);
+    for (size_t i = 0; i < data->length; i++) {
+        int32_t value = *static_cast<int32_t*>(data->data[i]);
+        if (value < 0 || value > 255) return false;
+        buffer[i] = static_cast<char>(value);
+    }
+    out.write(buffer.data(), buffer.size());
+    return out.good();
+}
+bool __bery_fs_appendBytes(BeryString* path, BeryArray* data) {
+    std::ofstream out(path->data, std::ios::binary | std::ios::app);
+    if (!out) return false;
+    std::vector<char> buffer(data->length);
+    for (size_t i = 0; i < data->length; i++) {
+        int32_t value = *static_cast<int32_t*>(data->data[i]);
+        if (value < 0 || value > 255) return false;
+        buffer[i] = static_cast<char>(value);
+    }
+    out.write(buffer.data(), buffer.size());
+    return out.good();
+}
 bool __bery_fs_append(BeryString* path, BeryString* content) {
     std::ofstream out(path->data, std::ios::binary | std::ios::app);
     if (!out) return false;
