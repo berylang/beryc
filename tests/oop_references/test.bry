@@ -1,0 +1,13 @@
+class Item {
+    attributes[self]::
+        public int x=1;
+}
+run {
+    Item root=new Item();
+    Item snapshot=root;
+    Item alias=ref root;
+    alias.x=9;
+    println(snapshot.x);
+    println(root.x);
+    println(alias.x);
+}

@@ -10,6 +10,7 @@ struct BeryArray {
 
 extern "C" {
     void bery_array_init_type();
+    void* bery_array_box_pointer(void* value);
 
     BeryArray* bery_array_new(size_t initialCapacity);
     void bery_array_push(BeryArray* arr, void* element);

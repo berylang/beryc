@@ -1,0 +1,7 @@
+enum Color={RED,GREEN,BLUE};
+run {
+    enum Size={SMALL,LARGE};
+    println(Color.RED);
+    println(Color.BLUE);
+    println(Size.LARGE);
+}

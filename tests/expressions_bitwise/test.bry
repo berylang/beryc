@@ -1,0 +1,9 @@
+run {
+    int a=10;
+    int b=6;
+    println(a&b);
+    println(a|b);
+    println(a^b);
+    println(a<<2);
+    println(a>>2);
+}

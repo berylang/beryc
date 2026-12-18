@@ -1,0 +1,28 @@
+run {
+    stack s=new stack<string>;
+    s.push("ನಮಸ್ಕಾರ");
+    s.push("🍇");
+    println(s.top);
+    println(s.pop());
+    println(s.len());
+    s.clear();
+    println(s.isEmpty);
+    linkedlist l=new linkedlist<string>;
+    l.addLast("ನಮಸ್ಕಾರ");
+    l.addFirst("🍇");
+    l.insert(1,"ನಮಸ್ಕಾರ");
+    println(l.len());
+    println(l.first);
+    println(l.last);
+    l.setAt(1,"🍇");
+    println(l.get(1));
+    println(l.removeAt(1));
+    println(l.indexOf("ನಮಸ್ಕಾರ"));
+    println(l.contains("🍇"));
+    l.reverse();
+    println(l.first);
+    println(l.removeValue("🍇"));
+    println(l.indexOf("🍇"));
+    l.clear();
+    println(l.isEmpty);
+}

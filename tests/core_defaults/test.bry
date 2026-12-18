@@ -1,0 +1,10 @@
+run {
+    int n;
+    bool b;
+    double d;
+    int data[3];
+    println(n);
+    println(b);
+    println(d);
+    println(data[2]);
+}

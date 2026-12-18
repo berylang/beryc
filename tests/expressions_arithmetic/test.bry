@@ -1,0 +1,9 @@
+run {
+    int x=5;
+    int a=-17;
+    println(3+x*4);
+    println(a/x);
+    println(a%x);
+    println(3**4);
+    println(1.5*2.5);
+}

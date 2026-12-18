@@ -1,0 +1,15 @@
+func firstPositive(int values[]) -> int {
+    for (int value in values) {
+        if (value > 0) {
+            return value;
+        }
+    }
+    return -1;
+}
+
+run {
+    int mixed[] = {-3, 0, 7, 8};
+    int negative[] = {-5, -2};
+    println(firstPositive(mixed));
+    println(firstPositive(negative));
+}

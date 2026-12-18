@@ -1,0 +1,25 @@
+string globalNames[3][4]={"global"};
+func search(int limit) -> string {
+    string localNames[16]={"local"};
+    int i=0;
+    while (i<limit) {
+        string text[10]={"temp"};
+        i++;
+        if (i==limit) {return localNames[0];}
+        if (i<10) {continue;}
+        if (i==20) {break;}
+    }
+    return globalNames[0][0];
+}
+run {
+    string s=search(5);
+    string t=search(24);
+    int i=0;
+    while (i<2500) {
+        string x="tick";
+        i++;
+    }
+    println(s);
+    println(t);
+    println(globalNames[0][0]);
+}

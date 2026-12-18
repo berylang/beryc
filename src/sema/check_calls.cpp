@@ -41,6 +41,7 @@ std::string TypeChecker::checkCallExpr(ASTNode* node) {
         if (objType.size() > 6 && objType.substr(0, 6) == "array<") {
             std::string elemType = objType.substr(6, objType.size() - 7);
             if (method == "push" || method == "pop" || method == "insert" || method == "remove") {
+                for (const auto& arg:call->arguments) {analyzeExpression(arg.get());}
                 call->resolvedType = "";
                 return call->resolvedType;
             }

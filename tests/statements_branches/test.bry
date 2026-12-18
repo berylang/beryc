@@ -1,0 +1,10 @@
+func describe(int n) -> string {
+    if (n<0) {return "negative";}
+    if (n==0) {return "zero";}
+    return "positive";
+}
+run {
+    println(describe(-1));
+    println(describe(0));
+    println(describe(1));
+}

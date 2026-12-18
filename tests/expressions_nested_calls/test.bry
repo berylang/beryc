@@ -1,0 +1,12 @@
+func twice(int value) -> int {
+    return value * 2;
+}
+
+func difference(int left, int right) -> int {
+    return left - right;
+}
+
+run {
+    println(difference(twice(9), twice(4)));
+    println(twice(difference(3, 8)));
+}

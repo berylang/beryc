@@ -1,0 +1,11 @@
+run {
+    int a=0;
+    int b=0;
+    int c=0;
+    for (int i in 1..4) {a+=i;}
+    for (int j in 5..1,-2) {b+=j;}
+    for (int k in 8..4) {c++;}
+    println(a);
+    println(b);
+    println(c);
+}

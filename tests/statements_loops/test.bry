@@ -1,0 +1,15 @@
+run {
+    int sum=0;
+    for (int i=0;i<8;i++) {
+        if (i==2) {continue;}
+        if (i==5) {break;}
+        sum+=i;
+    }
+    int n=0;
+    while (n<5) {n++;}
+    int times=0;
+    do {times++;} while (false);
+    println(sum);
+    println(n);
+    println(times);
+}

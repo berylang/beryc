@@ -1,0 +1,12 @@
+int calls=0;
+func touch() -> bool {
+    calls++;
+    return true;
+}
+run {
+    println(false&&touch());
+    println(true||touch());
+    println(calls);
+    println(true&&touch());
+    println(calls);
+}

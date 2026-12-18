@@ -1,0 +1,8 @@
+string colors[2]={"red","blue"};
+int values[]={2,4,10};
+run {
+    println(colors[0]);
+    println(colors[1]);
+    println(values[2]);
+    println(values.len());
+}

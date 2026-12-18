@@ -1,0 +1,13 @@
+run {
+    int a=9;
+    a+=2;
+    println(a);
+    a*=4;
+    println(a);
+    a%=7;
+    println(a);
+    int b[2]={3,7};
+    int k=0;
+    b[k++]+=4;
+    println(b[0]);
+}

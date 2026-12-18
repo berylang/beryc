@@ -18,7 +18,6 @@ set(BRE_SOURCES
     src/bre/src/bery_stdlib_time.cpp
     src/bre/src/bery_stdlib_os.cpp
     src/bre/src/bery_stdlib_fs.cpp
-    src/bre/src/bery_stdlib_random.cpp
     src/bre/src/bery_stdlib_math.cpp
     src/bre/src/bery_stdlib_random.cpp
 )
@@ -48,16 +47,6 @@ set(SEMA_SOURCES
     src/sema/check_access.cpp
 
     src/sema/typechecker_oop.cpp
-)
-
-set(CODEGEN_SOURCES
-    src/codegen/codegen.cpp
-    src/codegen/irgen/declarations.cpp
-    src/codegen/irgen/expressions.cpp
-    src/codegen/irgen/controlflow.cpp
-    src/codegen/irgen/helpers.cpp
-    src/codegen/irgen/gc.cpp
-    src/codegen/irgen/builtins.cpp
 )
 
 set(LLVM_EMIT_SOURCES
@@ -96,12 +85,12 @@ add_executable(bery
     src/lexer/lexer.cpp
     ${PARSER_SOURCES}
     ${SEMA_SOURCES}
-    ${CODEGEN_SOURCES}
     ${LLVM_EMIT_SOURCES}
     ${IMPORTER_SOURCES}
     ${CLI_SOURCES}
 )
 
+include(src/codegen/codegen.cmake)
 target_include_directories(bery PRIVATE src cli)
 target_link_libraries(bery PRIVATE bre)
 
