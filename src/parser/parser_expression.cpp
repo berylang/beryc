@@ -28,6 +28,8 @@
 
 static const std::unordered_map<std::string, size_t> BUILTIN_TYPE_ARITY = {
     {"stack", 1},
+
+    {"linkedlist", 1},
 };
 std::unique_ptr<ASTNode> Parser::parseExpression(){
     auto expr = parseTernary();

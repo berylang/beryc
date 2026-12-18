@@ -2,6 +2,7 @@
 #include "../include/bery_alloc.h"
 #include "../include/bery_type_registry.h"
 #include "../include/bery_native.h"
+#include "../include/bery_slot.h"
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -36,12 +37,12 @@ void bery_stack_init_type() {
     bery_type_set_trace(g_beryStackTypeId, traceStack);
 }
 
-BeryStack* bery_stack_new(int32_t holdsPointers) {
+BeryStack* bery_stack_new(int32_t elemKind) {
     BeryStack* stack = static_cast<BeryStack*>(bery_alloc(sizeof(BeryStack), g_beryStackTypeId));
     stack->length = 0;
     stack->capacity = 0;
     stack->data = nullptr;
-    stack->holdsPointers = holdsPointers;
+    stack->holdsPointers = beryElementHoldsPointer(elemKind) ? 1 : 0;
     return stack;
 }
 
