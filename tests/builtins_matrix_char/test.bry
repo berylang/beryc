@@ -1,0 +1,28 @@
+run {
+    stack s=new stack<char>;
+    s.push('中');
+    s.push('x');
+    println(s.top);
+    println(s.pop());
+    println(s.len());
+    s.clear();
+    println(s.isEmpty);
+    linkedlist l=new linkedlist<char>;
+    l.addLast('中');
+    l.addFirst('x');
+    l.insert(1,'中');
+    println(l.len());
+    println(l.first);
+    println(l.last);
+    l.setAt(1,'x');
+    println(l.get(1));
+    println(l.removeAt(1));
+    println(l.indexOf('中'));
+    println(l.contains('x'));
+    l.reverse();
+    println(l.first);
+    println(l.removeValue('x'));
+    println(l.indexOf('x'));
+    l.clear();
+    println(l.isEmpty);
+}

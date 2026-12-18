@@ -1,0 +1,12 @@
+run {
+    char ch='A';
+    int number=(int)ch;
+    bigint wide=(bigint)number;
+    float x=(float)number;
+    double y=(double)x;
+    println(number);
+    println(wide);
+    println(x);
+    println(y);
+    println((char)number);
+}

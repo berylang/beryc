@@ -1,0 +1,15 @@
+false
+false
+1
+true
+3
+false
+true
+false
+false
+1
+true
+true
+true
+-1
+true

@@ -1,0 +1,18 @@
+class Base {
+    attributes[b]::
+        int n=2;
+    methods::
+        public func f(int x) -> int {return b.n+x;}
+        public func f(float x) -> float {return x;}
+}
+class Derived : Base {
+    attributes[d]::
+        int m=4;
+    methods::
+        public func f(int x) -> int {return super.f(x)+d.m;}
+}
+run {
+    Derived v=new Derived();
+    println(v.f(5));
+    println(v.f(2.5));
+}

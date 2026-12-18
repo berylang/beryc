@@ -1,0 +1,10 @@
+run {
+    bool lower = (bool)(1 >< 1,10);
+    bool upper = (bool)(10 >< 1,10);
+    bool outside = (bool)(11 >< 1,10);
+    bool negated = (bool)(0 !>< 1,10);
+    println(lower);
+    println(upper);
+    println(outside);
+    println(negated);
+}

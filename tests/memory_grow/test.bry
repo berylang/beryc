@@ -1,0 +1,28 @@
+class Entry {
+    attributes[self]::
+        public int n;
+    methods::
+        Entry(int n) {self.n=n;}
+}
+run {
+    Entry items[];
+    string words[];
+    int numbers[];
+    int i=0;
+    while (i<1800) {
+        items.push(new Entry(i));
+        words.push("item"+i);
+        numbers.push(i);
+        i++;
+    }
+    words.insert(0,"hello");
+    items.remove(1);
+    numbers[2000]=77;
+    println(items[1].n);
+    println(items[1798].n);
+    println(words[0]);
+    println(words[1800]);
+    println(numbers[0]);
+    println(numbers[999]);
+    println(numbers[2000]);
+}

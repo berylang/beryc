@@ -1,0 +1,28 @@
+run {
+    stack s=new stack<int>;
+    s.push(-27);
+    s.push(8);
+    println(s.top);
+    println(s.pop());
+    println(s.len());
+    s.clear();
+    println(s.isEmpty);
+    linkedlist l=new linkedlist<int>;
+    l.addLast(-27);
+    l.addFirst(8);
+    l.insert(1,-27);
+    println(l.len());
+    println(l.first);
+    println(l.last);
+    l.setAt(1,8);
+    println(l.get(1));
+    println(l.removeAt(1));
+    println(l.indexOf(-27));
+    println(l.contains(8));
+    l.reverse();
+    println(l.first);
+    println(l.removeValue(8));
+    println(l.indexOf(8));
+    l.clear();
+    println(l.isEmpty);
+}

@@ -1,0 +1,22 @@
+class Record {
+    attributes[self]::
+        public int n=7;
+        public string text="hello";
+}
+run {
+    string s=null;
+    string t=s.copy();
+    println(t==s);
+    Record a=new Record();
+    Record b=a;
+    Record c=ref a;
+    c.n=10;
+    int i=0;
+    while (i<3000) {
+        string x="tick";
+        i++;
+    }
+    println(b.n);
+    println(a.n);
+    println(b.text);
+}

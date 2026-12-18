@@ -1,0 +1,9 @@
+run {
+    int i=0;
+    while (i<300000) {
+        string a="ok";
+        string b=a.copy();
+        i++;
+    }
+    println(i);
+}

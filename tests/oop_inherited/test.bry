@@ -1,0 +1,19 @@
+class Parent {
+    attributes[p]::
+        int x;
+    methods::
+        Parent(int x) {p.x=x;}
+        ~Parent() {println(p.x);}
+        public func read() -> int {return p.x;}
+}
+class Child : Parent {
+    attributes[c]::
+        int y=9;
+}
+run {
+    Child v=new Child(42);
+    println(v.read());
+    println(v.y);
+    delete v;
+    delete v;
+}

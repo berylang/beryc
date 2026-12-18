@@ -1,0 +1,24 @@
+class Item {
+    attributes[self]::
+        int n;
+    methods::
+        Item(int n) {self.n=n;}
+}
+run {
+    Item a=new Item(6);
+    stack s=new stack<Item>;
+    s.push(a);
+    a.n=7;
+    Item b=s.pop();
+    println(b.n);
+    linkedlist l=new linkedlist<Item>;
+    l.addFirst(ref a);
+    a.n=8;
+    println(l.contains(a));
+    Item c=l.first;
+    println(c.n);
+    Item elements[];
+    elements.push(a);
+    a.n=9;
+    println(elements[0].n);
+}

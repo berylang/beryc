@@ -1,0 +1,22 @@
+run {
+    stack booleans=new stack<bool>;
+    booleans.push(false);
+    booleans.push(true);
+    println(booleans.pop());
+    println(booleans.top);
+    stack chars=new stack<char>;
+    chars.push('中');
+    println(chars.pop());
+    stack wide=new stack<bigint>;
+    bigint value=5000000000;
+    wide.push(value);
+    println(wide.pop());
+    linkedlist decimals=new linkedlist<double>;
+    decimals.addFirst(2.5);
+    decimals.addLast(3.5);
+    println(decimals.first);
+    println(decimals.removeAt(1));
+    println(decimals.contains(2.5));
+    decimals.clear();
+    println(decimals.isEmpty);
+}

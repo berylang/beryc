@@ -1,0 +1,18 @@
+class Record {
+    attributes[r]::
+        bool active=true;
+        string name="Bery";
+        string labels[2]={"left","right"};
+        int counts[]={3,4,5};
+    methods::
+        public func show() {
+            println(r.active);
+            println(r.name);
+            println(labels[1]);
+            println(counts[2]);
+        }
+}
+run {
+    Record a=new Record();
+    a.show();
+}

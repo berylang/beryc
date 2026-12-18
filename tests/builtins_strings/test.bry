@@ -1,0 +1,16 @@
+run {
+    string s="a中😀b";
+    string t=s.copy();
+    println(t==s);
+    println(t.len());
+    println(t.substr(1,3));
+    println(s[2]);
+    string empty=null;
+    string other=null;
+    println(empty==other);
+    println(empty!=s);
+    string joined="value="+42;
+    println(joined);
+    for (char c in s) {print(c);}
+    println();
+}

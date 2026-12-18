@@ -1,0 +1,16 @@
+func selectCase(int x) {
+    switch (x) {
+        case 1:
+            println("one");
+        case 2:
+            println("two");
+            break;
+        default:
+            println("other");
+    }
+}
+run {
+    selectCase(1);
+    selectCase(2);
+    selectCase(9);
+}
