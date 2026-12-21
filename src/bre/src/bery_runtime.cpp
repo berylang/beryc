@@ -4,6 +4,7 @@
 #include "../include/bery_type_registry.h"
 #include "../include/bery_native.h"
 #include "../include/bery_stack.h"
+#include "../include/bery_queue.h"
 #include <cstdlib>
 
 #ifdef _WIN32
@@ -28,6 +29,7 @@ void bery_runtime_startup() {
     bery_string_init_type();
     bery_array_init_type();
     bery_stack_init_type();
+    bery_queue_init_type();
 }
 
 void bery_runtime_set_gc(bool enabled) {

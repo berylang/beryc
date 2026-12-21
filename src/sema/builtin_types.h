@@ -35,6 +35,21 @@ inline const std::unordered_map<std::string, BuiltinTypeInfo> BUILTIN_TYPES = {
             }
         }
     },
+    {
+        "queue",{
+            1,
+            {
+                {"enqueue",{"", {"{T}"}, true}},
+                {"dequeue",{"{T}",{}}},
+                {"clear",{"",{}}},
+                {"len",{"int",{}}}
+            },
+            {
+                {"front","{T}"},
+                {"isEmpty","bool"}
+            }
+        }
+    }
 };
 
 inline std::string makeBuiltinTypeName(std::string& name, const std::vector<std::string>& args) {

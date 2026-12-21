@@ -1,0 +1,52 @@
+run {
+    queue a = new queue<int>;
+    a.enqueue(10);
+    a.enqueue(20);
+    println(a.front);
+    int returned = a.dequeue();
+    println(returned);
+    println(a.len());
+    println(a.isEmpty);
+    a.dequeue();
+    println(a.isEmpty);
+
+    queue f = new queue<float>;
+    f.enqueue(1.5);
+    println(f.front);
+
+    queue names = new queue<string>;
+    names.enqueue("bery");
+    names.enqueue("नमस्कार");
+    println(names.dequeue());
+    println(names.dequeue());
+
+    queue many = new queue<string>;
+    for (int i = 0; i < 3000; i++) {
+        many.enqueue("item");
+    }
+    println(many.len());
+    println(many.dequeue());
+
+    queue ring = new queue<int>;
+    for (int i = 0; i < 8; i++) {
+        ring.enqueue(i);
+    }
+
+    for (int i = 0; i < 4; i++) {
+        ring.dequeue();
+    }
+
+    for (int i = 8; i < 13; i++) {
+        ring.enqueue(i);
+    }
+
+    for (int i = 0; i < 9; i++) {
+        println(ring.dequeue());
+    }
+
+    a.enqueue(100);
+    a.clear();
+    println(a.isEmpty);
+    a.enqueue(200);
+    println(a.front);
+}
