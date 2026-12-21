@@ -1,0 +1,10 @@
+func make() -> int[] {
+    int values[]={12,18};
+    return values;
+}
+func total(int values[]) -> int {return values[0]+values[1];}
+run {
+    int a[]=make();
+    println(total(a));
+    println(a.len());
+}

@@ -1,0 +1,10 @@
+run {
+    int x=4;
+    println(x++);
+    println(++x);
+    println(x--);
+    println(--x);
+    println(~x);
+    println(-x);
+    println(!false);
+}

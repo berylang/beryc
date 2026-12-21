@@ -1,0 +1,13 @@
+int total = 5;
+
+func increase(int amount) {
+    total += amount;
+}
+
+run {
+    println(total);
+    increase(7);
+    println(total);
+    increase(-3);
+    println(total);
+}

@@ -10,6 +10,9 @@ struct BeryRuntimeState {
     size_t totalAllocated;
     size_t allocationCount;
     size_t totalObjectsLive;
+
+    size_t nextHeapThreshold;
+    size_t nextAllocationThreshold;
     bool gcEnabled;
 };
 

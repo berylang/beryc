@@ -1,0 +1,13 @@
+run {
+    int numbers[]={41,42,43,44};
+    string words[]={"first","second"};
+    int i=0;
+    while (i<2400) {
+        string x="tick";
+        i++;
+    }
+    println(numbers[0]);
+    println(numbers[3]);
+    println(words[0]);
+    println(words[1]);
+}

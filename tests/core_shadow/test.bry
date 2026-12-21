@@ -1,0 +1,12 @@
+int n=10;
+func read() -> int {return n;}
+run {
+    int n=20;
+    println(read());
+    if (read()==10) {
+        int n=30;
+        println(n);
+    }
+    println(n);
+    println(read());
+}

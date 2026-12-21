@@ -1,0 +1,10 @@
+run {
+    int a=5;
+    int b=10;
+    int chosen=true?a++:b++;
+    int nested=false?6:true?7:8;
+    println(chosen);
+    println(a);
+    println(b);
+    println(nested);
+}

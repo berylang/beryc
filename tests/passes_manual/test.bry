@@ -1,0 +1,12 @@
+#memory manual;
+class Token {
+    attributes[t]::
+        int total=5;
+    methods::
+        ~Token() {println("released");}
+}
+run {
+    Token t=new Token();
+    println(t.total);
+    delete t;
+}

@@ -1,0 +1,17 @@
+run {
+    int a[]={10,30};
+    a.insert(1,20);
+    a.push(40);
+    println(a.get(2));
+    println(a.len());
+    a.pop();
+    a.remove(0);
+    int i=0;
+    a[i++]+=3;
+    println(i);
+    println(a[0]);
+    println(a[1]);
+    int b[2][2]={1,2,3,4};
+    println(b[1][0]);
+    println(b.len());
+}

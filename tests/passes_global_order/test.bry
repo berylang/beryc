@@ -1,0 +1,10 @@
+int initial=7;
+int second=initial+1;
+int third=second+1;
+string joined="a"+"bc";
+run {
+    println(initial);
+    println(second);
+    println(third);
+    println(joined);
+}

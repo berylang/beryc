@@ -1,0 +1,12 @@
+class Item {
+    attributes[self]::
+        public int x;
+    methods::
+        Item(int n) {self.x=n;}
+        ~Item() {println(self.x);}
+}
+run {
+    Item items[2]={new Item(2),new Item(3)};
+    delete items[1];
+    delete items[0];
+}

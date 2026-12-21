@@ -6,11 +6,17 @@
 #include "../include/bery_type_registry.h"
 #include <cstdlib>
 #include <vector>
+#include <algorithm>
+#include <limits>
 
 
 bool bery_gc_should_collect() {
-    if (!g_beryRuntime.gcEnabled) return false;
-    return g_beryRuntime.allocationCount >= BERY_GC_ALLOC_THRESHHOLD || g_beryRuntime.totalAllocated >=BERY_GC_HEAP_SIZE_THRESHHOLD;
+    if (!g_beryRuntime.gcEnabled) {
+        return false;
+    }
+
+    return g_beryRuntime.allocationCount >= g_beryRuntime.nextAllocationThreshold
+        || g_beryRuntime.totalAllocated >= g_beryRuntime.nextHeapThreshold;
 }
 
 static void markObject(BeryObjectHeader* header, std::vector<BeryObjectHeader*>& list) {
@@ -88,5 +94,17 @@ static void sweepPhase() {
 void bery_gc_collect() {
     markPhase();
     sweepPhase();
+
     g_beryRuntime.allocationCount = 0;
+
+    const size_t live = g_beryRuntime.totalAllocated;
+    const size_t limit = std::numeric_limits<size_t>::max();
+
+    const size_t target = live > limit / 2 ? limit : live * 2;
+
+    g_beryRuntime.nextHeapThreshold = std::max(BERY_GC_HEAP_SIZE_THRESHHOLD, target);
+    g_beryRuntime.nextAllocationThreshold = std::max(
+        static_cast<size_t>(BERY_GC_ALLOC_THRESHHOLD),
+        g_beryRuntime.totalObjectsLive
+    );
 }

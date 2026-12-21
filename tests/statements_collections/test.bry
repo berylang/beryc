@@ -1,0 +1,13 @@
+run {
+    int left[3]={1,2,3};
+    int right[]={4,5,6};
+    int a=0;
+    int b=0;
+    for (int x in left) {a+=x;}
+    for (int y in right) {b+=y;}
+    println(a);
+    println(b);
+    string text="A日😀";
+    for (char c in text) {print(c);}
+    println();
+}

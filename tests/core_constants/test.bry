@@ -1,0 +1,12 @@
+const int a=-123;
+const bigint b=5000000000;
+const double c=3.125;
+const bool enabled=true;
+const char ch='日';
+run {
+    println(a);
+    println(b);
+    println(c);
+    println(enabled);
+    println(ch);
+}

@@ -31,6 +31,12 @@ extern func __bery_fs_append(string path, string content) -> bool;
 extern func __bery_fs_size(string path) -> bigint;
 extern func __bery_fs_list(string path) -> string[];
 
+--- @Bytes -
+extern func __bery_fs_readBytes(string path) -> int[];
+extern func __bery_fs_writeBytes(string path, int data[]) -> bool;
+extern func __bery_fs_appendBytes(string path, int data[]) -> bool;
+
+
 
 func exists(string path) -> bool {
     return __bery_fs_exists(path);
@@ -88,4 +94,16 @@ func list(string path) -> string[] {
     return __bery_fs_list(path);
 }
 
+
+func readBytes(string path) -> int[] {
+    return __bery_fs_readBytes(path);
+}
+
+func writeBytes(string path, int data[]) -> bool {
+    return __bery_fs_writeBytes(path, data);
+}
+
+func appendBytes(string path, int data[]) -> bool {
+    return __bery_fs_appendBytes(path, data);
+}
 run {}

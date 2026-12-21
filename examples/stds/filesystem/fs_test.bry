@@ -13,6 +13,6 @@ run {
         println(fs.size(path));
     }
 
-    fs.rename(path, "notes_backup.txt");
+    --- fs.rename(path, "notes_backup.txt");
     --- fs.remove("notes_backup.txt");
 }

@@ -1,0 +1,7 @@
+func first(int n) -> int {return later(n)+1;}
+func later(int n) -> int {return n*3;}
+func later(int a,int b) -> int {return a+b;}
+run {
+    println(first(3));
+    println(later(7,8));
+}

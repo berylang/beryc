@@ -12,7 +12,7 @@ struct BeryStack {
 extern "C" {
     void bery_stack_init_type();
 
-    BeryStack* bery_stack_new(int32_t holdsPointers);
+    BeryStack* bery_stack_new(int32_t elemKind);
 
     void bery_stack_push_i64(BeryStack* stack, int64_t value);
     int64_t bery_stack_pop_i64(BeryStack* stack);
