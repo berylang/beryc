@@ -50,6 +50,7 @@ inline const std::unordered_map<std::string, BuiltinTypeInfo> BUILTIN_TYPES = {
             }
         }
     },
+    {
         "linkedlist", {
             1,
             {
