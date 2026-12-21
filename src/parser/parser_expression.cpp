@@ -28,6 +28,7 @@
 
 static const std::unordered_map<std::string, size_t> BUILTIN_TYPE_ARITY = {
     {"stack", 1},
+    {"queue",1},
 
     {"linkedlist", 1},
 };
